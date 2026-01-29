@@ -1,0 +1,36 @@
+
+{% extends "layout.html" %}
+{% block title %}Separación | Calculadora E.D.{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Separación de variables</h1>
+  <p class="muted">Escribe solo el RHS de <code>\(\frac{dy}{dx}=\text{RHS}\)</code>.</p>
+
+  <form method="POST" class="form">
+    <label>RHS (en x y y)</label>
+    <input name="rhs" placeholder="Ej. y  |  x*y  |  (x^2+1)/y  |  x*sin(y)" required>
+    <button class="btn" type="submit">Resolver</button>
+  </form>
+
+  {% if error %}
+    <div class="alert error">{{ error }}</div>
+  {% endif %}
+
+  {% if resultado_latex %}
+    <div class="result">
+      <h2>Solución</h2>
+      <div class="math-block">\[ {{ resultado_latex }} \]</div>
+
+      <h3>Pasos</h3>
+      <ol class="steps">
+        {% for s in pasos %}
+          <li>
+            <div class="step-title">{{ s.t }}</div>
+            <div class="math-block">\[ {{ s.m }} \]</div>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

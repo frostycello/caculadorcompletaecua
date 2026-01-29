@@ -1,0 +1,35 @@
+
+{% extends "layout.html" %}
+{% block title %}Inicio | Calculadora E.D.{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Selecciona un método</h1>
+  <p class="muted">
+    Resultados en <strong>LaTeX</strong> (bonito) y entrada con potencias usando <code>^</code> (ej. <code>x^2</code>).
+  </p>
+
+  <div class="grid-3">
+    <a class="tile" href="{{ url_for('separacion') }}">
+      <h2>Separación</h2>
+      <p>Ingresa RHS en: <code>dy/dx = RHS</code></p>
+      <p class="muted">Ej: <code>y</code>, <code>x*y</code>, <code>x*sin(y)</code></p>
+    </a>
+
+    <a class="tile" href="{{ url_for('exactas') }}">
+      <h2>Exactas</h2>
+      <p>Ingresa <code>M</code> y <code>N</code> en: <code>M dx + N dy = 0</code></p>
+      <p class="muted">Ej: <code>M=2*x*y</code>, <code>N=x^2</code></p>
+    </a>
+
+    <a class="tile" href="{{ url_for('euler') }}">
+      <h2>Euler (básico)</h2>
+      <p>Forma: <code>x*dy/dx + a*y = g(x)</code></p>
+      <p class="muted">Ej: <code>a=1</code>, <code>g(x)=x^2</code></p>
+    </a>
+  </div>
+
+  <div class="note">
+    <strong>Entrada:</strong> usa <code>^</code> para potencias (recomendado). También se acepta <code>**</code>.
+  </div>
+</section>
+{% endblock %}
